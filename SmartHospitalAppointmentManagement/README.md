@@ -1,23 +1,12 @@
 # Smart Hospital Appointment Management System
 
-A console-based application for managing hospital doctors, patients, and appointments. It is built with **Core Java 17** and stores data in memory, so you can run it without a database or third-party libraries.
-
-## Contents
-
-- [Requirements](#requirements)
-- [Run the application](#run-the-application)
-- [Menu guide](#menu-guide)
-- [Booking rules](#booking-rules)
-- [Reports and analytics](#reports-and-analytics)
-- [Sample data](#sample-data)
-- [Project structure](#project-structure)
-- [Java features used](#java-features-used)
+A console-based application for managing hospital doctors, patients, and appointments. It is built with **Core Java 17** and stores data in memory, so it runs without a database or third-party libraries.
 
 ## Requirements
 
 - JDK 17 or newer.
 - `java` and `javac` available in your terminal's `PATH`.
-- Windows for the included `run.bat` launcher. You can also compile and run the project from an IDE or another terminal.
+- Windows to use the included `run.bat` launcher. You can also run the project from VS Code or IntelliJ IDEA.
 
 ## Run the application
 
@@ -27,54 +16,54 @@ Open the project folder that contains `run.bat`, then run:
 .\run.bat
 ```
 
-The script compiles the Java source files and starts the console menu. You can also open `src/main/java/hospital/Main.java` in VS Code or IntelliJ IDEA and run the `main()` method with the Java extension.
+The launcher compiles the Java source files and starts the console menu. In VS Code or IntelliJ IDEA, open `src/main/java/hospital/Main.java` and run its `main()` method with the Java extension.
 
-> Do not run `javac Main.java` by itself. `Main.java` uses classes in other packages, so the whole project must be compiled together. The included launcher handles this for you.
+> Compile the project as a whole. Running `javac Main.java` by itself will fail because the application uses classes in other Java packages.
 
 ## Menu guide
 
-Enter the number shown in the menu and follow the prompts.
+Enter a menu number, then follow the prompts.
 
-| Option | Function | What it does |
+| Option | Function | Description |
 |---:|---|---|
-| 1 | Display All Doctors | Lists every predefined doctor with their ID, name, specialization, and consultation fee. |
-| 2 | Search Doctor By Specialization | Prompts for a specialization and lists doctors whose specialization matches the search text. The search ignores letter case. |
-| 3 | Search Patient By ID | Looks up a patient by ID and displays their name, age, and phone number, or reports that no patient was found. |
-| 4 | Book Appointment | Prompts for patient ID, doctor ID, appointment date, and time. On success, it displays a confirmation with the fee and status. |
-| 5 | Display All Appointments | Lists all appointments created during the current run, including their dates, times, fees, and statuses. |
-| 6 | Search Appointment By ID | Finds and displays one appointment using its appointment ID. |
-| 7 | Cancel Appointment | Changes a booked appointment's status to `CANCELLED`. The appointment stays in the records for reporting. |
-| 8 | Display Today's Appointments | Lists appointments scheduled for the computer's current date. |
-| 9 | Generate Hospital Report | Displays appointment totals, booked and cancelled counts, booked revenue, the doctor with the most appointments, and appointment counts by doctor. |
-| 10 | Generate Async Report | Calculates appointment statistics and booked revenue using asynchronous tasks, then prints the report. |
+| 1 | Display All Doctors | Lists each doctor's ID, name, specialization, and consultation fee. |
+| 2 | Search Doctor By Specialization | Finds doctors whose specialization matches the text entered. The search ignores letter case. |
+| 3 | Search Patient By ID | Displays the patient's name, age, and phone number, or reports that the ID was not found. |
+| 4 | Book Appointment | Prompts for patient ID, doctor ID, date, and time. If booking succeeds, displays the appointment confirmation and fee. |
+| 5 | Display All Appointments | Lists appointments created during the current run, including their date, time, fee, and status. |
+| 6 | Search Appointment By ID | Finds and displays an appointment using its appointment ID. |
+| 7 | Cancel Appointment | Changes a booked appointment's status to `CANCELLED`. The appointment remains in the records for reporting. |
+| 8 | Display Today's Appointments | Lists appointments scheduled for today's date. |
+| 9 | Generate Hospital Report | Shows appointment totals, booked and cancelled counts, booked revenue, the busiest doctor, and doctor-wise appointment counts. |
+| 10 | Generate Async Report | Calculates appointment statistics and booked revenue in asynchronous tasks, then displays the combined report. |
 | 11 | Filter Doctors With Fee Above Rs.600 | Lists doctors whose consultation fee is strictly greater than Rs.600. |
 | 12 | Sort Doctors By Consultation Fee | Lists doctors from the lowest consultation fee to the highest. |
 | 13 | Exit | Closes the application. |
 
-Options 11 and 12 are included so the fee filtering and sorting requirements can be demonstrated from the menu. The original assessment menu numbers Exit as 11; in this implementation Exit is option 13 because those two doctor operations are also available as menu choices.
+Options 11 and 12 make the doctor fee filtering and sorting requirements available directly from the menu. This means Exit is option 13 in this implementation.
 
 ## Booking rules
 
-- Enter an existing patient ID and doctor ID.
+- Use an existing patient ID and doctor ID.
 - Enter the date in `yyyy-MM-dd` format, for example `2026-12-10`.
 - Enter the time in 24-hour `HH:mm` format, for example `10:30`.
 - Appointments cannot be booked for a date in the past.
 - The consultation fee is taken from the selected doctor's record.
-- A doctor cannot have two **booked** appointments at the same date and time. Cancelling an appointment frees that slot.
-- Invalid patient and doctor IDs produce a booking failure message instead of creating an appointment.
-- Appointment IDs begin at `5001` and increase as appointments are booked.
+- A doctor cannot have two booked appointments at the same date and time. Cancelling an appointment frees that time slot.
+- Invalid patient or doctor IDs are reported without creating an appointment.
+- Appointment IDs start at `5001` and increase with each booking.
 
 ## Reports and analytics
 
-The standard report calculates its values from the appointments currently in memory:
+Report values are calculated from appointments created during the current run:
 
 - Total appointments, including cancelled appointments.
-- Number of booked and cancelled appointments.
-- Total revenue from booked appointments only; cancelled appointments are excluded.
+- Booked and cancelled appointment counts.
+- Total revenue from booked appointments only. Cancelled appointments do not add revenue.
 - Doctor with the highest appointment count.
-- Appointment counts grouped by doctor.
+- Appointments grouped by doctor.
 
-The asynchronous report calculates appointment statistics and booked revenue as separate tasks and combines their results into a report.
+The asynchronous report calculates appointment statistics and booked revenue as separate tasks, then combines the results.
 
 ## Sample data
 
@@ -98,7 +87,7 @@ The asynchronous report calculates appointment statistics and booked revenue as 
 | 204 | Sneha | 24 | 9876523456 |
 | 205 | Arjun | 37 | 9876534567 |
 
-Patient records are sample data because the assessment defines doctor records but does not provide patient records.
+Patient records are sample data because the assessment provides doctor records but does not specify patient records.
 
 ## Project structure
 
@@ -108,16 +97,16 @@ Patient records are sample data because the assessment defines doctor records bu
 ├── pom.xml
 ├── README.md
 └── src/main/java/hospital/
-    ├── Main.java                 # Console menu and user input
-    ├── data/DataStore.java       # Predefined doctor and patient records
-    ├── model/                    # Doctor, patient, appointment, and booking records
-    └── service/                  # Management, booking, and analytics logic
+    ├── Main.java              # Console menu and user input
+    ├── data/DataStore.java    # Predefined doctor and patient data
+    ├── model/                 # Doctor, patient, appointment, and booking records
+    └── service/               # Doctor, patient, appointment, and analytics logic
 ```
 
 ## Java features used
 
-The project demonstrates records, `List.of()` and `Map.of()`, lambdas, method references, `Predicate`, `Function`, `Consumer`, `Supplier`, streams and collectors, `Optional`, `LocalDate` and `LocalTime`, switch expressions, sealed interfaces, pattern matching, text blocks, and asynchronous work with `Callable`, `Future`, `ExecutorService`, and `CompletableFuture`.
+The project demonstrates records, `List.of()` and `Map.of()`, lambda expressions, method references, `Predicate`, `Function`, `Consumer`, `Supplier`, Stream and Collectors APIs, `Optional`, `LocalDate`, `LocalTime`, switch expressions, sealed interfaces, pattern matching, text blocks, `Callable`, `Future`, `ExecutorService`, and `CompletableFuture`.
 
 ## Data storage
 
-Doctor and patient details are predefined. Appointments are kept in memory and are cleared when the application closes. No database is configured.
+Doctor and patient records are predefined. Appointments are stored in memory and are cleared when the application closes. No database is configured.
