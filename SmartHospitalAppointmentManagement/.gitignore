@@ -1,0 +1,21 @@
+# Java build output
+target/
+bin/
+out/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/*.code-workspace
+
+# Temporary and diagnostic files
+*.log
+hs_err_pid*
+*.tmp
+*.temp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
